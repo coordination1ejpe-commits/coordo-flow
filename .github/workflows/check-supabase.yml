@@ -1,0 +1,24 @@
+name: Vérification Supabase
+on:
+  schedule:
+    - cron: '15 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tester l’API sans lire les données privées
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo 'Configurer les secrets Supabase avant utilisation.'
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 20 \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            "$SUPABASE_URL/rest/v1/" > /dev/null
+          echo 'API accessible (ne garantit pas l’absence de mise en veille).'

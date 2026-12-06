@@ -1,0 +1,1335 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c2c"><title>COORDO Flow — Live Edition V0.3</title><link rel="manifest" href="manifest.json"><style>
+:root{--ink:#17283b;--muted:#758399;--nav:#101c2c;--paper:#f4f6fa;--line:#e4e9ef;--green:#087d70;--light:#e4f6f1;--shadow:0 12px 36px #152b4a0b}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:650;transition:background .15s,transform .15s}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #6acabb;outline-offset:2px}.primary{background:#087d70;color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.ghost{background:transparent;color:var(--muted)}.danger{color:#ac3041;background:#fff0f2}.small{padding:8px 11px;font-size:13px}.nav{position:fixed;inset:0 auto 0 0;width:238px;background:var(--nav);color:white;padding:28px 18px;display:flex;flex-direction:column;z-index:10}.logo{display:flex;align-items:center;gap:12px;margin:0 8px 44px}.mark{width:42px;height:42px;border-radius:13px;background:#a9f3db;display:grid;place-items:center;color:#0d433a;font-weight:900;font-size:25px;letter-spacing:-3px;padding-right:3px}.brand{font-size:17px;font-weight:750;letter-spacing:-.4px}.sub{font-size:10px;letter-spacing:1.9px;color:#a6b6c8;text-transform:uppercase}.nav button{display:flex;gap:12px;align-items:center;text-align:left;background:transparent;color:#a8b7c8;margin:3px 0;font-weight:550;padding:12px 14px}.nav button.active{background:#263a4d;color:white}.nav .bottom{margin-top:auto;border-top:1px solid #ffffff17;padding:16px 8px 0;font-size:12px;color:#a6b6c8}.nav .dot{background:#b3bfc9}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c19243;margin-right:6px}.dot.online{background:#32c393}.icon{width:19px;height:19px;vertical-align:middle;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.main{margin-left:238px;min-height:100vh}.top{height:74px;padding:0 34px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}.top .breadcrumb{color:var(--muted);font-size:13px}.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e5ecef;color:#40615d;font-size:12px;font-weight:750}.status{font-size:12px;color:var(--muted);white-space:nowrap}.topright{display:flex;gap:15px;align-items:center}.content{max-width:1220px;margin:auto;padding:30px 34px 100px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--green);text-transform:uppercase}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 24px}.hero h1{font-size:clamp(27px,3vw,40px);margin:5px 0 3px;letter-spacing:-1.6px;line-height:1.15}.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 24px}.metric{background:white;border:1px solid var(--line);border-radius:16px;padding:17px 19px;box-shadow:var(--shadow)}.metric .mval{font-size:27px;font-weight:750;letter-spacing:-1px;line-height:1.2;margin:5px 0}.metric .label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);overflow:hidden}.panelhead{padding:19px 20px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.panelhead h2{margin:0;font-size:16px;letter-spacing:-.3px}.pill{display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;background:var(--light);color:var(--green);font-size:11px;font-weight:750}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;margin:13px 15px;padding:8px 11px;color:var(--muted)}.search input{border:0;min-width:0;width:100%;outline:none;background:transparent;font-size:13px;color:var(--ink)}.section{display:flex;align-items:center;gap:8px;padding:12px 19px;background:#f7f8fb;color:#65758a;font-size:11px;letter-spacing:.8px;font-weight:750;text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section i{width:8px;height:8px;border-radius:3px;background:#8ca9c6}.section[data-s="1"] i,.section[data-s="2"] i{background:#d7656d}.section[data-s="3"] i{background:#9ca7b2}.item{display:grid;grid-template-columns:67px minmax(0,1fr) 64px 32px;align-items:center;gap:12px;padding:13px 17px;border-bottom:1px solid #edf0f3;min-height:68px;cursor:pointer}.item:hover{background:#f8fbfa}.item .time{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.3px}.item .end{font-size:11px;color:var(--muted)}.item .name{font-weight:680;line-height:1.3;overflow-wrap:anywhere;font-size:14px}.item .person{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.item .dur{font-size:12px;background:#f0f3f6;border-radius:9px;padding:6px;text-align:center;white-space:nowrap;font-weight:650}.item .editbtn{padding:5px;color:#718197;background:transparent}.item:last-child{border-bottom:0}.side{display:grid;gap:14px;position:sticky;top:15px}.sidebody{padding:17px}.preview{background:#edf1f5;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}.preview canvas{max-width:100%;height:auto;box-shadow:0 3px 15px #21334420;background:white}.side .primary,.side .secondary{width:100%;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:8px}.side .fileline{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px}.fileicon{width:32px;height:37px;border-radius:6px;background:#fbe7e9;display:grid;place-items:center;color:#b24b56;font-weight:750;font-size:10px}.note{font-size:12px;color:var(--muted);line-height:1.5}.historyrow{padding:13px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line)}.historyrow strong{font-size:13px}.mobilebar{display:none}.hidden{display:none!important}.overlay{position:fixed;inset:0;background:#0b182c82;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}.modal{background:#fff;width:min(540px,100%);border-radius:22px;max-height:92dvh;overflow:auto;box-shadow:0 20px 70px #0004}.modal.wide{width:min(900px,100%)}.modalhead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}.modalhead h2{font-size:19px;letter-spacing:-.4px;margin:0}.modalbody{padding:20px 22px}.field{display:block;margin-bottom:15px;font-size:12px;font-weight:700;color:#5a6c81}.field input,.field select{display:block;width:100%;margin-top:6px;border:1px solid #dce3eb;border-radius:10px;padding:12px;background:#fff;color:var(--ink);font-size:15px}.stepper{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.stepper button{background:#edf3f3;color:#216b60;padding:10px 12px}.stepper input{width:66px;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px}.modalfoot{display:flex;align-items:center;justify-content:flex-end;gap:9px;border-top:1px solid var(--line);padding:16px 22px;flex-wrap:wrap}.alert{background:#fff6e5;border:1px solid #f1dfb6;color:#825c1d;padding:12px;border-radius:12px;font-size:13px;margin:12px 0}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#142c39;color:white;padding:13px 20px;box-shadow:0 7px 30px #0003;border-radius:14px;z-index:200;font-size:13px;max-width:90vw}.doclist{display:grid;gap:10px}.doccard{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px}.doccard>div:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.blank{padding:28px;text-align:center;color:var(--muted)}.previewfull{display:grid;gap:20px;background:#e8edf2;padding:16px}.previewfull canvas{max-width:100%;width:596px;height:auto;margin:auto;box-shadow:0 4px 18px #0002}.uploadbox{border:1px dashed #b4c5ce;border-radius:15px;padding:25px;text-align:center;background:#f8fbfc;margin:12px 0}.uploadbox input{max-width:100%}.filtertabs{display:flex;gap:6px;overflow:auto;padding:0 15px 12px}.filtertabs button{white-space:nowrap;padding:6px 10px;font-size:11px;background:#f3f5f7;color:#627187}.filtertabs button.active{background:var(--light);color:var(--green)}@media(max-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) 260px}.nav{width:200px}.main{margin-left:200px}.content{padding:26px 23px 100px}.top{padding:0 23px}}@media(max-width:850px){.nav{display:none}.main{margin-left:0}.top{height:58px;padding:0 17px;position:sticky;top:0;z-index:15}.top .breadcrumb{font-weight:750;color:var(--ink);font-size:15px}.content{padding:22px 14px 105px}.workspace{grid-template-columns:1fr}.side{position:static;grid-template-columns:1fr 1fr}.hero{align-items:flex-start}.hero .actions{display:none}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));gap:8px;z-index:20;justify-content:space-between;align-items:center}.mobilebar button{flex:1;padding:12px 8px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}.mobilebar .navmini{flex:0 0 44px}.metric{padding:12px}.metric .mval{font-size:23px}.metrics{gap:7px;margin-bottom:16px}.metric .label{font-size:10px}.item{padding:13px 12px;gap:8px;grid-template-columns:56px minmax(0,1fr) 56px 27px}.item .time{font-size:14px}.item .name{font-size:14px}.item .person{font-size:12px}.item .dur{font-size:11px}.section{padding:11px 13px}.panelhead{padding:15px}.topright{gap:9px}.avatar{display:none}.hero h1{font-size:29px}.modal{border-radius:20px 20px 0 0;max-height:95dvh}.overlay{align-items:flex-end;padding:0}.modalbody{padding:17px}.modalhead,.modalfoot{padding:15px 17px}}@media(max-width:500px){.side{grid-template-columns:1fr}.metrics .metric:nth-child(3){display:none}.metrics{grid-template-columns:1fr 1fr}.side .preview{max-height:250px;overflow:hidden}.side .preview canvas{max-width:160px}.hero .muted{font-size:12px}.item .person{font-size:11px}.item .name{font-size:13.5px}}@media print{body>*{display:none!important}.overlay{display:block!important;position:static;padding:0;background:#fff}.modal{width:100%;max-height:none;overflow:visible;box-shadow:none}.modalhead,.modalfoot{display:none}.previewfull{background:#fff;padding:0;display:block}.previewfull canvas{width:100%;height:auto;box-shadow:none;page-break-after:always}.previewfull canvas:last-child{page-break-after:auto}@page{size:A4;margin:0}}
+
+.livegrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}.livepanel{padding:18px}.livepanel h2{margin:0 0 12px}.liveclock{background:#101b2c;color:white;border-radius:20px;padding:24px;text-align:center;transition:background .55s;overflow-wrap:anywhere}.liveclock .dim{color:#c6d1de;font-size:12px;letter-spacing:1px}.liveclock .digits{font-size:clamp(54px,9vw,100px);line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.06em}.liveclock h2{margin:12px 0;font-size:clamp(18px,3vw,30px)}.liveprogress{height:7px;background:#ffffff25;border-radius:8px;overflow:hidden;margin:12px 0}.liveprogress i{display:block;height:100%;background:#34d399;transition:width .25s}.liveactions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.liveactions button{flex:1;min-width:52px}.livefield{width:100%;accent-color:#087d70}.liveitem{display:flex;align-items:center;gap:10px;padding:12px 8px;border-bottom:1px solid #e4e9ef;border-radius:8px}.liveitem.current{background:#e4f6f1}.liveitem.done{opacity:.55}.liveitem.drop{outline:2px solid #087d70;background:#e4f6f1}.livehandle{touch-action:none;cursor:grab;font-size:23px;color:#758399;user-select:none;min-width:32px;text-align:center}.liveitem .details{flex:1;min-width:0;overflow-wrap:anywhere}.liveitem button{padding:5px 8px}.livecolors{display:flex;gap:10px;flex-wrap:wrap}.livecolors button{width:38px;height:38px;border:2px solid white;box-shadow:0 0 0 1px #cad3dc;border-radius:50%}.livelink{word-break:break-all;width:100%;padding:10px;border:1px solid #e4e9ef;border-radius:8px}.liveqr svg{display:block;width:min(240px,100%);height:auto;margin:12px auto}.stagebody{background:#0b1220!important;overflow:hidden}.stagebody .nav,.stagebody .main,.stagebody .mobilebar,.stagebody #toast{display:none!important}.stageview{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;gap:2vh;padding:4vh 5vw;color:white;background:#0b1220;transition:background .55s;overflow:auto}.stageview .stagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#d0d9e7;font-size:clamp(12px,2vw,24px)}.stageview .stagecenter{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:0}.stageview .digits{font-size:min(25vw,42vh);line-height:1;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.065em}.stageview .stageactivity{font-size:clamp(18px,3.8vw,60px);font-weight:700;overflow-wrap:anywhere}.stageview .stagemsg{font-size:clamp(20px,4vw,70px);font-weight:750;overflow-wrap:anywhere;white-space:pre-wrap}.stageview .stagefoot{text-align:center;font-size:clamp(15px,2.4vw,35px);overflow-wrap:anywhere}.stageview button{background:#ffffff18;color:white;border:1px solid #ffffff44;border-radius:8px;padding:8px 12px}.livehint{font-size:12px;color:#758399}.livelabel{display:block;margin:10px 0 5px;font-weight:650}.liveinput{width:100%;padding:10px;border:1px solid #d6dee7;border-radius:10px}.livebadge{font-size:12px;font-weight:700;color:#087d70}.liveerror{color:#b91c1c;font-size:13px}.live-log{max-height:200px;overflow:auto}.live-log div{padding:8px;border-bottom:1px solid #e4e9ef}.livebuttons{display:flex;gap:7px;flex-wrap:wrap}.livebuttons button{flex:1}.liveonly{display:none}@media(max-width:850px){.livegrid{grid-template-columns:1fr}.livepanel{padding:13px}.liveclock{padding:18px}.mobilebar .liveentry{display:inline-flex!important}.livepanel .liveactions button{font-size:13px}.stageview .digits{font-size:min(25vw,35vh)}}
+</style></head><body><aside class="nav"><div class="logo"><div class="mark">F›</div><div><div class="brand">COORDO Flow</div><div class="sub">EJP Évry</div></div></div><div class="sub" style="padding:0 14px 12px">Espace de travail</div><button class="active" data-page="editor" onclick="showPage('editor')"><span data-i="list"></span> Déroulé du culte</button><button data-page="live" onclick="showPage('live')"><span data-i="clock"></span> Régie Live</button><button data-page="files" onclick="showPage('files')"><span data-i="folder"></span> Documents</button><button data-page="history" onclick="showPage('history')"><span data-i="history"></span> Versions</button><button data-page="settings" onclick="showPage('settings')"><span data-i="settings"></span> Paramètres</button><div class="bottom"><span class="dot" id="navdot"></span><span id="navstatus">Mode local</span><br><span style="color:#778da1">Offline-first · Équipe COORDO</span></div></aside><main class="main"><header class="top"><div class="breadcrumb" id="breadcrumb">COORDO Flow <span style="font-weight:400;color:#8998a9">/ Déroulés</span></div><div class="topright"><span class="status" id="status"><span class="dot"></span> Mode local</span><button class="ghost small" onclick="showPage('settings')" aria-label="Paramètres"><span data-i="settings"></span></button><div class="avatar">CO</div></div></header><div class="content" id="content"></div></main><div class="mobilebar"><button class="secondary navmini" onclick="mobileMenu()" aria-label="Menu"><span data-i="menu"></span></button><button class="secondary liveentry" onclick="showPage('live')"><span data-i="clock"></span> Live</button><button class="primary" onclick="sharePDF()"><span data-i="share"></span> Partager PDF</button></div><div id="modalroot"></div><div id="toast" class="toast hidden" role="status"></div><input id="fileInput" type="file" accept="application/pdf,.pdf,.json" hidden><script>
+const ICONS={list:'<path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v18"/>',folder:'<path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',history:'<path d="M3 12a9 9 0 1 0 3-7M3 4v6h6M12 7v5l3 2"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/>',edit:'<path d="m4 16 12-12 4 4L8 20H4Z M13 7l4 4"/>',upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>',download:'<path d="M12 4v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',share:'<path d="M12 16V3m-5 5 5-5 5 5M5 13H3v8h18v-8h-2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12 4 4L19 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',undo:'<path d="m9 5-6 6 6 6M3 11h11a5 5 0 0 1 5 5v2"/>',cloud:'<path d="M6 19a5 5 0 1 1 1-10 6 6 0 0 1 11-2 6 6 0 0 1 0 12Z"/>',file:'<path d="M6 3h8l5 5v13H6Z M14 3v5h5M9 13h7m-7 4h7"/>'};const icon=n=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;function hydrate(){document.querySelectorAll('[data-i]').forEach(x=>x.innerHTML=icon(x.dataset.i))}hydrate();
+const SECTIONS=['PRÉPARATION DU CULTE','DÉBUT DU CULTE','2ème PARTIE DU CULTE','FIN DU CULTE'];const shortSections=['Préparation','Début du culte','2ème partie','Fin du culte'];const clone=x=>JSON.parse(JSON.stringify(x));const t=(h,m)=>h*60+m;const row=(s,a,d,n,p,g=0,display=null)=>({id:crypto.randomUUID?.()||Math.random().toString(36).slice(2),s,a,d,n,p,g,display});
+const initial={title:'CULTE EJP FAMILY',date:'2026-12-06',version:3,start:810,rows:[row(0,810,0,'Arrivée des STAR en service','STAR'),row(0,820,15,'Prière des STAR en service','Conducteur',10),row(0,835,40,'Préparation pour les STAR en service','STAR'),row(0,875,15,'Installation des STAR en service en salle','STAR'),row(1,895,0,'Ouverture des portes + Accueil des jeunes','Accueil',5),row(1,900,2,'Mot de bienvenue','Intervenant A',5),row(1,902,6,'2 Témoignages sur l’intégration dans les FIJ','Intervenant A'),row(1,908,31,'Annonces','MCAD'),row(1,939,6,'Sainte-Cène','Intervenant C'),row(1,945,15,'Temps d’adorations et de louanges','PM'),row(2,960,2,'Introduction du talk-show par le 3e témoignage sur les faux raisonnement','Intervenant A'),row(2,962,3,'Témoignage','Intervenant A'),row(2,965,85,'TALK-SHOW','Intervenant B'),row(2,1050,7,'Remise des cadeaux','Intervenant B'),row(2,1057,3,'Temps de prière pour les pilotes','Intervenant B'),row(2,1060,3,'Appel au salut','Intervenant B'),row(2,1063,5,'Offrandes','Intervenant B'),row(2,1068,5,'Accueil des nouveaux','Intervenant B'),row(2,1073,5,'Annonces + Prière de clôture','Intervenant A'),row(3,1078,17,'Anniversaires & Rangement du matériel','TOUS',0,'16 min'),row(3,1095,5,'Appel à sortir de la salle','COORDO & SÉCURITÉ')],updated:new Date().toISOString()};
+let doc=clone(initial),history=[],page='editor',filter=-1,query='',files=[],db,cloud=null,conflict=null,remoteVersion=null,dirty=false,config=(()=>{try{return JSON.parse(localStorage.getItem('flow-config')||'{}')}catch{return {}}})();const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const time=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}h${String(m%60).padStart(2,'0')}`;const duration=r=>r.display??(r.d===0?'-':r.d>=60?`${Math.floor(r.d/60)}h${String(r.d%60).padStart(2,'0')}`:`${r.d} min`);const end=()=>doc.rows.length?doc.rows.at(-1).a+doc.rows.at(-1).d:doc.start;const dateLabel=()=>new Date(doc.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});const filename=()=>`DEROULE V${doc.version} - ${doc.title} ${dateLabel()} - EJP EVRY.pdf`.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[\\/:*?"<>|]/g,'-').replace(/\.PDF$/,'.pdf');function recalc(){let a=doc.start;doc.rows.forEach((r,i)=>{a+=(r.g||0);r.a=a;a+=r.d})}function parsePrintedDuration(value){const x=String(value??'').trim().toLowerCase();if(x==='-'||x==='–'||x==='—')return 0;let m=x.match(/^(\d+)\s*min(?:utes?)?$/);if(m)return +m[1];m=x.match(/^(\d+)\s*h(?:\s*(\d{1,2})(?:\s*min)?)?$/);return m&&+(m[2]||0)<60?+m[1]*60+ +(m[2]||0):null;}
+function checkSchedule(d){const errors=[],fixes=[],gaps=[];if(!validateDoc(d)||!Number.isInteger(d.start)||d.start<0||d.start>=1440||d.version<1||!Number.isSafeInteger(d.version)||!d.title.trim()||!d.rows.length||!Number.isFinite(Date.parse(d.date+'T12:00:00'))||new Date(d.date+'T12:00:00Z').toISOString().slice(0,10)!==d.date){return {errors:['Informations du déroulé invalides ou aucune étape.'],fixes,gaps,end:null};}let cursor=d.start,section=-1;for(const [i,r] of d.rows.entries()){const g=r.g??0;const name=r.n||'Étape '+(i+1);if(!Number.isInteger(g)||g<0){errors.push(name+' : intervalle invalide.');continue;}if(!r.n.trim())errors.push('Étape '+(i+1)+' : activité manquante.');if(r.s<section)errors.push(name+' : ordre des sections incohérent.');section=r.s;const expected=cursor+g;if(!Number.isInteger(r.a)||r.a!==expected)fixes.push({i,kind:'time',message:name+' : horaire à recalculer ('+time(expected)+').'});if(g>0)gaps.push({i,minutes:g,message:name+' : intervalle prévu de '+g+' min.'});if(r.display!=null&&parsePrintedDuration(r.display)!==r.d)fixes.push({i,kind:'duration',message:name+' : '+r.display+' → '+(r.d===0?'0 min':r.d+' min')+'.'});cursor=expected+r.d;}if(cursor>=1440)errors.push('Le déroulé dépasse minuit : ce modèle ne gère pas les cultes sur deux jours.');return {errors,fixes,gaps,end:cursor};}
+function exportNow(action){try{const blob=pdfBlob();if(action==='share')return shareBlob(blob,filename());download(blob,filename());notify('PDF vérifié · '+filename());}catch(e){notify(e.message);}}
+function checkExport(action){const c=checkSchedule(doc);if(!c.errors.length&&!c.fixes.length)return exportNow(action);const entries=[...c.errors,...c.fixes.map(f=>f.message)];modal('Contrôle de cohérence',`<div class="modalbody"><div class="alert">${c.errors.length?'Export bloqué : corrigez les informations.':'Des corrections sont nécessaires avant l’export.'}</div>${entries.map(x=>`<div class="historyrow">${esc(x)}</div>`).join('')}<p class="note">Les intervalles prévus sont conservés. Les intervenants ne sont pas modifiés.</p></div>`,`<button class="secondary" onclick="closeModal()">Annuler</button>${c.errors.length?'':`<button class="primary" onclick="fixAndExport('${action}')">Corriger et exporter</button>`}`);}
+function fixAndExport(action){const c=checkSchedule(doc);if(c.errors.length)return checkExport(action);if(c.fixes.length)commit('Correction de cohérence',()=>{for(const f of c.fixes)if(f.kind==='duration')doc.rows[f.i].display=null;});closeModal();return checkExport(action);}
+function controlStatus(){const c=checkSchedule(doc);const ok=!c.errors.length&&!c.fixes.length;return `<div class="note" style="padding:12px;border:1px solid ${ok?'#b9e3d8':'#e5c783'};border-radius:12px;background:${ok?'#e4f6f1':'#fff7e6'};color:${ok?'#087d70':'#805500'}"><strong>${ok?'✓ Déroulé cohérent':'⚠ Contrôle avant export'}</strong><br>${ok?'Durées et horaires vérifiés · '+c.gaps.length+' intervalle(s) prévu(s)':(c.errors.length+c.fixes.length)+' anomalie(s) à traiter'}<br>${c.end===null?'':'Fin calculée : '+time(c.end)}</div>`;}
+function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add('hidden'),3500)}
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('coordo-flow-v1',1);r.onupgradeneeded=()=>{r.result.createObjectStore('state');r.result.createObjectStore('files',{keyPath:'id'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}function req(store,mode,fn){return new Promise((resolve,reject)=>{const tx=db.transaction(store,mode);let r=fn(tx.objectStore(store));tx.oncomplete=()=>resolve(r?.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}async function persist(){try{if(db)await req('state','readwrite',s=>s.put({doc,history,dirty,remoteVersion},'current'));else localStorage.setItem('flow-state',JSON.stringify({doc,history,dirty,remoteVersion}))}catch(e){notify('Stockage local indisponible : exportez une sauvegarde.')}}function commit(label,change){const prev=clone(doc);change();recalc();history.unshift({doc:prev,label,at:new Date().toISOString()});history=history.slice(0,40);doc.version++;doc.updated=new Date().toISOString();dirty=true;persist();render();if(cloud)syncPush();notify(label+' · V'+doc.version)}function undo(){if(!history.length)return notify('Aucune modification à annuler');const prev=history[0];commit('Restauration V'+prev.doc.version,()=>{let v=doc.version;doc=clone(prev.doc);doc.version=v})}function showPage(p){page=p;closeModal();render();window.scrollTo(0,0)}function render(){document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const c=document.getElementById('content');if(page==='live'){renderLive(c);return}if(page==='editor'){c.innerHTML=`<div class="hero"><div><div class="eyebrow">Espace de coordination / Déroulé</div><h1>${esc(doc.title.replace('CULTE ','Culte '))}</h1><div class="muted" style="text-transform:capitalize">${esc(dateLabel())} · EJP Évry</div></div><div class="actions"><button class="secondary" onclick="openImport()">${icon('upload')} Importer</button><button class="primary" onclick="sharePDF()">${icon('share')} Partager PDF</button></div></div><div class="metrics"><div class="metric"><div class="label">${icon('clock')} Heure de début</div><div class="mval">${time(doc.start)}</div><div class="muted">Préparation incluse</div></div><div class="metric"><div class="label">${icon('clock')} Fin prévisionnelle</div><div class="mval">${time(end())}</div><div class="muted">Calcul automatique</div></div><div class="metric"><div class="label">${icon('file')} Version actuelle</div><div class="mval">V${doc.version}</div><div class="muted">${doc.rows.length} étapes · enregistrées localement</div></div></div><div class="workspace"><section class="panel"><div class="panelhead"><div><h2>Déroulé interactif</h2><div class="muted">Touchez une étape pour la modifier.</div></div><div class="actions"><button class="secondary small" onclick="undo()" aria-label="Annuler">${icon('undo')}</button><button class="secondary small" onclick="editMeta()" aria-label="Informations du culte">${icon('settings')}</button><button class="primary small" onclick="editRow(-1)">${icon('plus')} Ajouter</button></div></div><div class="search">${icon('search')}<input id="search" placeholder="Rechercher une étape ou un intervenant" value="${esc(query)}" oninput="query=this.value;renderRows()"></div><div class="filtertabs">${['Tout',...shortSections].map((s,i)=>`<button class="${filter===i-1?'active':''}" onclick="filter=${i-1};render()">${s}</button>`).join('')}</div><div id="rows"></div></section><aside class="side"><section class="panel"><div class="panelhead"><h2>Aperçu du PDF</h2><span class="pill">V${doc.version}</span></div><div class="sidebody">${controlStatus()}<div class="preview" onclick="previewPDF()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')previewPDF()"><canvas id="thumbnail"></canvas></div><div class="fileline"><div class="fileicon">PDF</div><div><strong>${esc(filename())}</strong><div class="muted">Modèle EJP · A4</div></div></div><button class="primary" onclick="sharePDF()">${icon('share')} Partager sur WhatsApp</button><button class="secondary" onclick="downloadPDF()">${icon('download')} Télécharger</button><button class="secondary" onclick="previewPDF()">${icon('eye')} Agrandir l’aperçu</button></div></section><section class="panel"><div class="panelhead"><h2>Dernières modifications</h2><button class="ghost small" onclick="showPage('history')">Tout voir</button></div><div>${history.slice(0,3).map(h=>`<div class="historyrow"><div><strong>${esc(h.label)}</strong><div class="muted">${new Date(h.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div></div><span class="pill">V${h.doc.version+1}</span></div>`).join('')||'<div class="blank">Version 3 préchargée.</div>'}</div><div class="sidebody note">Le déroulé est enregistré sur cet appareil. La synchronisation est disponible après configuration du serveur.</div></section></aside></div>`;renderRows();drawPage(document.getElementById('thumbnail'),makePages()[0],1)}else if(page==='files'){c.innerHTML=`<div class="hero"><div><div class="eyebrow">Bibliothèque</div><h1>Documents</h1><div class="muted">Importer, conserver et partager vos fichiers.</div></div><button class="primary" onclick="openImport()">${icon('upload')} Importer</button></div><section class="panel"><div class="panelhead"><h2>PDF disponibles</h2><span class="pill">${files.length+1} fichier(s)</span></div><div class="sidebody doclist"><div class="doccard"><div class="fileicon">PDF</div><div><strong>${esc(filename())}</strong><div class="muted">Déroulé actif · généré à la demande</div></div><button class="secondary small" onclick="downloadPDF()">${icon('download')}</button></div>${files.map((f,i)=>`<div class="doccard"><div class="fileicon">PDF</div><div><strong>${esc(f.name)}</strong><div class="muted">${Math.round(f.size/1024)} Ko · ${f.remote?'serveur':'local'}</div></div><button class="secondary small" onclick="downloadFile(${i})" aria-label="Télécharger">${icon('download')}</button><button class="ghost small" onclick="shareFile(${i})" aria-label="Partager">${icon('share')}</button></div>`).join('')}<button class="secondary" onclick="backup()">${icon('download')} Sauvegarder le déroulé en JSON</button></div></section>`}else if(page==='history'){c.innerHTML=`<div class="hero"><div><div class="eyebrow">Traçabilité</div><h1>Historique des versions</h1><div class="muted">Restaurez une version sans effacer l’historique.</div></div></div><section class="panel"><div class="historyrow"><div><strong>V${doc.version} — Version actuelle</strong><div class="muted">${esc(dateLabel())}</div></div><span class="pill">Actuelle</span></div>${history.map((h,i)=>`<div class="historyrow"><div><strong>V${h.doc.version}</strong><div class="muted">Avant : ${esc(h.label)} · ${new Date(h.at).toLocaleString('fr-FR')}</div></div><button class="secondary small" onclick="restore(${i})">Restaurer</button></div>`).join('')||'<div class="blank">Les prochaines modifications apparaîtront ici.</div>'}</section>`}else{c.innerHTML=`<div class="hero"><div><div class="eyebrow">Configuration</div><h1>Paramètres</h1><div class="muted">Local d’abord. Cloud ensuite.</div></div></div><section class="panel" style="max-width:680px"><div class="panelhead"><h2>Connexion Supabase</h2><span class="pill">${cloud?'Configurée':'Non connectée'}</span></div><div class="sidebody"><p class="note">Créez le projet et appliquez le fichier <b>supabase.sql</b>. N’utilisez que la clé publique (anon/publishable), jamais la clé service_role. Chaque membre doit être autorisé dans la table flow_members.</p><label class="field">URL du projet<input id="url" placeholder="https://…supabase.co" value="${esc(config.url||'')}"></label><label class="field">Clé publique<input id="key" placeholder="Clé anon / publishable" value="${esc(config.key||'')}"></label><label class="field">Email du membre<input id="email" type="email" autocomplete="username" value="${esc(config.email||'')}"></label><label class="field">Mot de passe<input id="pw" type="password" autocomplete="current-password"></label><div class="actions"><button class="primary" onclick="connectCloud()">${icon('cloud')} Connecter</button><button class="secondary" onclick="disconnectCloud()">Mode local</button><button class="secondary" onclick="syncPull(true)">Synchroniser</button></div><p class="note" id="cloudmessage">${cloud?'Session ouverte.':'Le serveur n’est pas requis pour modifier et exporter.'}</p><div class="alert">En cas de conflit, choisissez la version à conserver. Une panne ne bloque pas l’édition locale, mais les autres téléphones ne sont pas synchronisés.</div><button class="secondary" onclick="backup()">Exporter une sauvegarde locale</button></div></section>`}updateStatus()}
+function renderRows(){let el=document.getElementById('rows');if(!el)return;let q=query.toLowerCase();el.innerHTML=SECTIONS.map((s,si)=>{let arr=doc.rows.map((r,i)=>({...r,i})).filter(r=>r.s===si&&(r.n+' '+r.p).toLowerCase().includes(q));if((filter!==-1&&filter!==si)||!arr.length)return '';return `<div class="section" data-s="${si}"><i></i>${s}<span style="margin-left:auto">${arr.length}</span></div>`+arr.map(r=>`<div class="item" role="button" tabindex="0" onclick="editRow(${r.i})" onkeydown="if(event.key==='Enter')editRow(${r.i})"><div><div class="time">${time(r.a)}</div><div class="end">${r.d?time(r.a+r.d):'Repère'}</div></div><div><div class="name">${esc(r.n)}</div><div class="person">${esc(r.p)}</div></div><div class="dur">${esc(duration(r))}</div><button class="editbtn" aria-label="Modifier" onclick="event.stopPropagation();editRow(${r.i})">${icon('edit')}</button></div>`).join('')}).join('')||'<div class="blank">Aucune étape trouvée.</div>'}
+function modal(title,body,foot='',wide=false){document.getElementById('modalroot').innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal ${wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modalhead"><h2>${esc(title)}</h2><button class="ghost small" onclick="closeModal()" aria-label="Fermer">${icon('close')}</button></div>${body}${foot?`<div class="modalfoot">${foot}</div>`:''}</div></div>`}function closeModal(){document.getElementById('modalroot').innerHTML=''}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});function mobileMenu(){modal('Navigation','<div class="modalbody doclist">'+[['editor','Déroulé du culte'],['live','Régie Live'],['files','Documents'],['history','Versions'],['settings','Paramètres']].map(([p,n])=>`<button class="secondary" onclick="showPage('${p}')">${n}</button>`).join('')+'</div>')}
+function editRow(i){const r=i<0?row(1,0,5,'',''):doc.rows[i];modal(i<0?'Ajouter une étape':'Modifier l’étape',`<div class="modalbody"><label class="field">Activité<input id="en" value="${esc(r.n)}" maxlength="160" placeholder="Nom de l’étape"></label><label class="field">Intervenant<input id="ep" value="${esc(r.p)}" maxlength="80" placeholder="Nom ou équipe"></label><label class="field">Durée en minutes</label><div class="stepper">${[-5,-1].map(n=>`<button onclick="bump(${n})">${n}</button>`).join('')}<input id="ed" type="number" min="0" max="720" value="${r.d}">${[1,5,10].map(n=>`<button onclick="bump(${n})">+${n}</button>`).join('')}</div><label class="field">Section<select id="es">${SECTIONS.map((s,j)=>`<option value="${j}" ${j===r.s?'selected':''}>${s}</option>`).join('')}</select></label><label class="field">Intervalle avant l’étape (minutes)<input id="eg" type="number" min="0" max="180" value="${r.g||0}"></label><div class="note">Les horaires suivants sont automatiquement recalculés. Une durée de 0 correspond à un repère sans durée.</div>${r.display!=null&&parsePrintedDuration(r.display)!==r.d?`<div class="alert">Durée affichée incohérente : ${esc(r.display)}. Durée calculée : ${r.d} min. Correction proposée avant export.</div>`:''}${i>=0?`<div class="actions" style="margin-top:15px"><button class="secondary small" onclick="moveRow(${i},-1)">↑ Monter</button><button class="secondary small" onclick="moveRow(${i},1)">↓ Descendre</button><button class="danger small" onclick="deleteRow(${i})">Supprimer</button></div>`:''}</div>`,`<button class="secondary" onclick="closeModal()">Annuler</button><button class="primary" onclick="saveRow(${i})">${icon('check')} Valider</button>`)}function bump(n){let el=document.getElementById('ed');el.value=Math.max(0,Math.min(720,(+el.value||0)+n))}function saveRow(i){const n=document.getElementById('en').value.trim(),p=document.getElementById('ep').value.trim(),d=+document.getElementById('ed').value,s=+document.getElementById('es').value,g=+document.getElementById('eg').value;if(!n||!Number.isInteger(d)||d<0||d>720||!Number.isInteger(g)||g<0||g>180)return notify('Vérifiez les champs.');if(i>=0&&n===doc.rows[i].n&&p===doc.rows[i].p&&d===doc.rows[i].d&&s===doc.rows[i].s&&g===doc.rows[i].g){closeModal();return}commit((i<0?'Ajout : ':'Modification : ')+n,()=>{if(i<0){let idx=doc.rows.findIndex(r=>r.s>s);doc.rows.splice(idx<0?doc.rows.length:idx,0,row(s,0,d,n,p,g))}else{const r=doc.rows[i],oldS=r.s;if(d!==r.d)r.display=null;Object.assign(r,{n,p,d,s,g});if(oldS!==s){doc.rows.splice(i,1);let idx=doc.rows.findIndex(x=>x.s>s);doc.rows.splice(idx<0?doc.rows.length:idx,0,r)}}});closeModal()}function moveRow(i,dir){let j=i+dir;if(j<0||j>=doc.rows.length||doc.rows[i].s!==doc.rows[j].s)return notify('Déplacement limité à la même section.');commit('Déplacement : '+doc.rows[i].n,()=>{[doc.rows[i],doc.rows[j]]=[doc.rows[j],doc.rows[i]]});closeModal()}function deleteRow(i){if(!confirm('Supprimer cette étape ?'))return;commit('Suppression : '+doc.rows[i].n,()=>{const gap=doc.rows[i].g||0;doc.rows.splice(i,1);if(doc.rows[i])doc.rows[i].g=(doc.rows[i].g||0)+gap;});closeModal()}function restore(i){let h=history[i];if(!h||!confirm('Restaurer V'+h.doc.version+' ?'))return;commit('Restauration V'+h.doc.version,()=>{let v=doc.version;doc=clone(h.doc);doc.version=v});showPage('editor')}function editMeta(){modal('Informations du culte',`<div class="modalbody"><label class="field">Titre<input id="mt" value="${esc(doc.title)}" maxlength="70"></label><label class="field">Date<input id="md" type="date" value="${doc.date}"></label><label class="field">Heure de début<input id="ms" type="time" value="${time(doc.start).replace('h',':')}"></label></div>`,`<button class="secondary" onclick="closeModal()">Annuler</button><button class="primary" onclick="saveMeta()">Enregistrer</button>`)}function saveMeta(){let title=document.getElementById('mt').value.trim(),date=document.getElementById('md').value,st=document.getElementById('ms').value;if(!title||!date||!st)return notify('Renseignez les trois champs.');let [h,m]=st.split(':').map(Number);commit('Informations du culte',()=>Object.assign(doc,{title,date,start:h*60+m}));closeModal()}
+// PDF vectoriel autonome : même grille A4, police Helvetica (équivalent Arial), couleurs du modèle.
+const colors={blue:'#cce0ee',pink:'#f2caca',gold:'#fae4cc',grey:'#666666',red:'#ff0000'};const xs=[17.25,124.5,184.5,422.5,583];const W=596,H=842;let measure=document.createElement('canvas').getContext('2d');function wrap(str,width,size=12,bold=false){measure.font=`${bold?'bold ':''}${size}px Arial`;let out=[],line='';for(let word of String(str).split(/\s+/)){let next=line?line+' '+word:word;if(measure.measureText(next).width>width&&line){out.push(line);line=word}else line=next;while(measure.measureText(line).width>width&&line.length>1){let k=line.length-1;while(k>1&&measure.measureText(line.slice(0,k)).width>width)k--;out.push(line.slice(0,k));line=line.slice(k)}}if(line||!out.length)out.push(line);return out}function makePages(){let pages=[[]],p=pages[0],y=119.5;const rect=(x,y,w,h,fill,stroke='#000000')=>p.push({type:'r',x,y,w,h,fill,stroke});const txt=(text,x,y,size=12,bold=false,color='#000000')=>p.push({type:'t',text,x,y,size,bold,color});const newpage=()=>{p=[];pages.push(p);y=10};const cell=(str,j,yy,h,bg,bold=false,white=false)=>{rect(xs[j],yy,xs[j+1]-xs[j],h,bg);const lines=wrap(str,xs[j+1]-xs[j]-8,12,bold);lines.forEach((l,k)=>txt(l,(xs[j]+xs[j+1])/2,yy+7+12+(k*14),12,bold,white?'#ffffff':'#000000'))};let title='Déroulé - '+doc.title;measure.font='bold 19px Arial';let ts=Math.min(19,19*550/Math.max(1,measure.measureText(title).width));txt(title,298,54,ts,true);txt(dateLabel().toUpperCase(),298,75,15,true);txt('Heure : '+time(doc.start)+' - '+time(end()),298,89,11);['HORAIRE','DURÉE','DESCRIPTION DE L’ÉTAPE','INTERVENANTS'].forEach((s,j)=>cell(s,j,y,25,'#000000',true,true));y+=25;let last=-1;for(const r of doc.rows){if(r.s!==last){if(y+25+25>790)newpage();let fill=r.s===0||r.s===3?colors.grey:colors.red;rect(xs[0],y,xs[4]-xs[0],r.s===2?32:25,fill);txt(SECTIONS[r.s],(xs[0]+xs[4])/2,y+17,12,true,'#ffffff');y+=r.s===2?32:25;last=r.s;if(r.s===3&&y>700)newpage()}let vals=[r.d?time(r.a)+' - '+time(r.a+r.d):time(r.a),duration(r),r.n,r.p];let count=Math.max(...vals.map((v,j)=>wrap(v,xs[j+1]-xs[j]-8,12,j===0).length)),h=Math.max(25,11+14*count);if(y+h>790)newpage();let bg=r.s===0?colors.blue:r.n.toUpperCase()==='TALK-SHOW'?colors.gold:colors.pink;vals.forEach((v,j)=>cell(v,j,y,h,bg,j===0));y+=h}return pages}
+function drawPage(canvas,ops,scale=2){canvas.width=W*scale;canvas.height=H*scale;let c=canvas.getContext('2d');c.scale(scale,scale);c.fillStyle='white';c.fillRect(0,0,W,H);c.textAlign='center';c.textBaseline='alphabetic';for(let o of ops){if(o.type==='r'){c.fillStyle=o.fill;c.fillRect(o.x,o.y,o.w,o.h);c.strokeStyle=o.stroke;c.lineWidth=.65;c.strokeRect(o.x,o.y,o.w,o.h)}else{c.font=`${o.bold?'bold ':''}${o.size}px Arial`;c.fillStyle=o.color;c.fillText(o.text,o.x,o.y)}}}
+const cp1252={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};function pdfString(s){return '('+Array.from(s).map(c=>{let v=cp1252[c]??c.charCodeAt(0);if(v>255)v=63;if(v<32||v>126)return '\\'+v.toString(8).padStart(3,'0');return '\\()'.includes(c)?'\\'+c:c}).join('')+')'}const rgb=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(4)).join(' ');const fmt=n=>Number(n).toFixed(2);function pdfBlob(){const check=checkSchedule(doc);if(check.errors.length||check.fixes.length)throw Error('Contrôle de cohérence requis');let pp=makePages(),objs=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];let kids=[];for(let ops of pp){let pageid=objs.length+1,streamid=pageid+1;kids.push(pageid+' 0 R');let content=ops.map(o=>{if(o.type==='r')return `${rgb(o.fill)} rg 0 0 0 RG 0.65 w ${fmt(o.x)} ${fmt(H-o.y-o.h)} ${fmt(o.w)} ${fmt(o.h)} re B\n`;measure.font=`${o.bold?'bold ':''}${o.size}px Arial`;let w=measure.measureText(o.text).width;return `BT /F${o.bold?2:1} ${o.size} Tf ${rgb(o.color)} rg 1 0 0 1 ${fmt(o.x-w/2)} ${fmt(H-o.y)} Tm ${pdfString(o.text)} Tj ET\n`}).join('');objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${streamid} 0 R >>`,`<< /Length ${content.length} >>\nstream\n${content}endstream`)}objs[1]=`<< /Type /Pages /Count ${pp.length} /Kids [${kids.join(' ')}] >>`;let out='%PDF-1.4\n',offset=[0];objs.forEach((o,i)=>{offset.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});let x=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offset.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;return new Blob([out],{type:'application/pdf'})}function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}function downloadPDF(){return checkExport('download')}async function shareBlob(blob,name){let f=new File([blob],name,{type:'application/pdf'});if(navigator.share&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==='AbortError')return}}download(blob,name);notify('PDF téléchargé. Joignez-le dans WhatsApp.')}function sharePDF(){return checkExport('share')}function previewPDF(){modal('Aperçu · '+filename(),'<div class="previewfull" id="fullpreview"></div>',`<button class="secondary" onclick="downloadPDF()">${icon('download')} Télécharger</button><button class="primary" onclick="sharePDF()">${icon('share')} Partager</button>`,true);makePages().forEach(p=>{let c=document.createElement('canvas');document.getElementById('fullpreview').append(c);drawPage(c,p,2)})}function backup(){download(new Blob([JSON.stringify({format:'coordo-flow-1',doc,history},null,2)],{type:'application/json'}),`COORDO-Flow-V${doc.version}.json`)}
+// Import : PDF conservé en tant que fichier, import structuré du modèle via PDF.js en ligne si disponible.
+function openImport(){modal('Importer un document',`<div class="modalbody"><div class="uploadbox">${icon('upload')}<h3>Choisir un fichier</h3><div class="note">PDF du déroulé ou sauvegarde COORDO (.json)</div><button class="primary" style="margin-top:14px" onclick="document.getElementById('fileInput').click()">Parcourir les fichiers</button></div><p class="note">Un PDF importé peut toujours être téléchargé et partagé. Pour convertir un PDF en étapes éditables, l’extraction du modèle EJP utilise PDF.js (connexion nécessaire au premier chargement). Les PDF scannés ou de structure différente peuvent nécessiter une saisie manuelle.</p><button class="secondary" onclick="loadExample()">Charger le modèle EJP Family</button></div>`)}function validateDoc(d){return d&&typeof d.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Number.isInteger(d.start)&&Number.isInteger(d.version)&&Array.isArray(d.rows)&&d.rows.length<=200&&d.rows.every(r=>Number.isInteger(r.s)&&r.s>=0&&r.s<=3&&Number.isInteger(r.d)&&r.d>=0&&r.d<=720&&typeof r.n==='string'&&typeof r.p==='string'&&Number.isInteger(r.g||0)&&(r.g||0)>=0)}function loadExample(){if(confirm('Remplacer le déroulé actif par le modèle EJP Family ?')){commit('Chargement du modèle',()=>{let v=doc.version;doc=clone(initial);doc.version=v});closeModal();showPage('editor')}}document.getElementById('fileInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.name.toLowerCase().endsWith('.json')){try{let x=JSON.parse(await f.text());if(!validateDoc(x.doc))throw Error();if(confirm('Remplacer le déroulé actif par cette sauvegarde ?')){doc=clone(x.doc);history=Array.isArray(x.history)?x.history.filter(h=>validateDoc(h.doc)).slice(0,40):[];recalc();dirty=true;await persist();showPage('editor');if(cloud)syncPush();notify('Sauvegarde importée')}}catch{notify('Sauvegarde non valide.')}return}if(!f.name.toLowerCase().endsWith('.pdf'))return notify('Choisissez un PDF.');if(f.size>10*1024*1024)return notify('PDF trop volumineux (10 Mo maximum).');let item={id:crypto.randomUUID?.()||Date.now().toString(),name:f.name,size:f.size,blob:f,at:new Date().toISOString()};try{if(db)await req('files','readwrite',s=>s.put(item));files.push(item);if(cloud)uploadCloud(item).catch(e=>notify('PDF enregistré localement, cloud indisponible.'));closeModal();showPage('files');modal('PDF importé',`<div class="modalbody"><p><b>${esc(f.name)}</b> est disponible dans Documents.</p><p class="note">Vous pouvez tenter l’extraction des étapes si le PDF suit le modèle EJP.</p></div>`,`<button class="secondary" onclick="closeModal()">Conserver seulement</button><button class="primary" onclick="extractFile('${item.id}')">Extraire les étapes</button>`)}catch{notify('Impossible de stocker ce fichier.')}};async function fileBlob(f){if(f.blob)return f.blob;if(!cloud)throw Error('Serveur non connecté');let r=await api('/storage/v1/object/flow-pdfs/'+encodeURIComponent(f.path).replace(/%2F/g,'/'));return r.blob()}async function downloadFile(i){try{let f=files[i];download(await fileBlob(f),f.name)}catch(e){notify(e.message)}}async function shareFile(i){try{let f=files[i];await shareBlob(await fileBlob(f),f.name)}catch(e){notify(e.message)}}
+async function extractFile(id){let f=files.find(x=>x.id===id);if(!f)return;modal('Extraction en cours','<div class="modalbody"><p>Lecture du PDF…</p><p class="note">Le moteur PDF.js peut nécessiter un premier téléchargement.</p></div>');try{let lib=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs');lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';let pdf=await lib.getDocument({data:new Uint8Array(await (await fileBlob(f)).arrayBuffer())}).promise;let rows=[],section=0,prevEnd=null,title=doc.title,date=doc.date;for(let k=1;k<=pdf.numPages;k++){let pg=await pdf.getPage(k),v=pg.getViewport({scale:1}),tc=await pg.getTextContent(),lines=[];for(let x of tc.items){if(!x.str?.trim())continue;let y=x.transform[5],xx=x.transform[4]*596/v.width;let l=lines.find(z=>Math.abs(z.y-y)<3);if(!l){l={y,items:[]};lines.push(l)}l.items.push({x:xx,text:x.str.trim()})}lines.sort((a,b)=>b.y-a.y);for(let l of lines){l.items.sort((a,b)=>a.x-b.x);let all=l.items.map(x=>x.text).join(' ');if(all.startsWith('Déroulé - ')){title=all.slice(10).trim();continue}let dm=all.match(/(?:LUNDI|MARDI|MERCREDI|JEUDI|VENDREDI|SAMEDI|DIMANCHE)\s+(\d{1,2})\s+([A-ZÉÛÈÎ]+)\s+(\d{4})/i);if(dm){let months=['JANVIER','FÉVRIER','MARS','AVRIL','MAI','JUIN','JUILLET','AOÛT','SEPTEMBRE','OCTOBRE','NOVEMBRE','DÉCEMBRE'];let m=months.indexOf(dm[2].toUpperCase());if(m>=0)date=`${dm[3]}-${String(m+1).padStart(2,'0')}-${dm[1].padStart(2,'0')}`;continue}let si=SECTIONS.findIndex(s=>all.toUpperCase()===s.toUpperCase());if(si>=0){section=si;continue}let cols=[0,1,2,3].map(j=>l.items.filter(x=>x.x>=xs[j]-2&&x.x<xs[j+1]-2).map(x=>x.text).join(' '));let m=cols[0].match(/^(\d{1,2})h(\d{2})(?:\s*[-–]\s*(\d{1,2})h(\d{2}))?$/);if(m){let a=+m[1]*60 + +m[2],d=m[3]?+m[3]*60 + +m[4]-a:0;if(d<0||!cols[2])throw Error('Structure horaire non reconnue');let rr=row(section,a,d,cols[2],cols[3],prevEnd===null?0:a-prevEnd);if(rr.g<0)throw Error('Chevauchement horaire');if(cols[1]&&cols[1]!==duration(rr))rr.display=cols[1];rows.push(rr);prevEnd=a+d}else if(rows.length&&!cols[0]&&!cols[1]&&cols[2]&&!cols[3]&&l.items.every(x=>x.x>=xs[2]&&x.x<xs[3]))rows.at(-1).n+=' '+cols[2]}}if(rows.length<3)throw Error('Trop peu de lignes reconnues.');let candidate={title,date,start:rows[0].a,version:doc.version,rows,updated:new Date().toISOString()};if(!validateDoc(candidate))throw Error('Données non valides.');window.importCandidate=candidate;modal('Vérifier l’import',`<div class="modalbody"><div class="alert">${rows.length} étapes reconnues. Vérifiez les informations avant de remplacer le déroulé actuel.</div><div style="max-height:300px;overflow:auto">${rows.map(r=>`<div class="historyrow"><div><strong>${esc(r.n)}</strong><div class="muted">${esc(r.p)}</div></div>${time(r.a)} · ${esc(duration(r))}</div>`).join('')}</div></div>`,`<button class="secondary" onclick="closeModal()">Annuler</button><button class="primary" onclick="acceptImport()">Utiliser ce déroulé</button>`)}catch(e){modal('Extraction indisponible',`<div class="modalbody"><p>${esc(e.message||'Le moteur de lecture n’a pas pu être chargé.')}</p><p class="note">Le fichier reste disponible dans Documents. Vous pouvez charger le modèle EJP préconfiguré et modifier ses étapes manuellement.</p></div>`,`<button class="secondary" onclick="closeModal()">Fermer</button>`)} }function acceptImport(){if(window.importCandidate){commit('Import PDF',()=>doc=clone(window.importCandidate));window.importCandidate=null;showPage('editor')}}
+// Supabase REST, authentification par compte membre et contrôle optimiste des versions.
+function updateStatus(){let online=!!(cloud&&navigator.onLine&&cloud.ok),s=online?'Synchronisé':cloud?'Mode local · cloud indisponible':'Mode local';if(dirty&&online)s='Modifications locales';document.getElementById('status').innerHTML=`<span class="dot ${online?'online':''}"></span>${s}`;document.getElementById('navstatus').textContent=s;document.getElementById('navdot').classList.toggle('online',online)}async function api(path,opts={}){if(!cloud)throw Error('Connexion Supabase requise');let r=await fetch(cloud.url+path,{...opts,headers:{apikey:cloud.key,Authorization:'Bearer '+cloud.token,...(opts.headers||{})},signal:AbortSignal.timeout?.(10000)});if(!r.ok)throw Error('Supabase : '+r.status+' '+(await r.text()).slice(0,100));return r}async function connectCloud(){let url=document.getElementById('url').value.trim().replace(/\/$/,''),key=document.getElementById('key').value.trim(),email=document.getElementById('email').value.trim(),password=document.getElementById('pw').value;if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key||!email||!password)return notify('Renseignez URL, clé publique, email et mot de passe.');try{let r=await fetch(url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email,password}),signal:AbortSignal.timeout?.(10000)});if(!r.ok)throw Error('Connexion refusée : vérifiez vos identifiants.');let x=await r.json();cloud={url,key,token:x.access_token,refresh:x.refresh_token,ok:false};config={url,key,email};localStorage.setItem('flow-config',JSON.stringify(config));document.getElementById('pw').value='';await syncPull(true);await refreshFiles();notify('Session Supabase ouverte.');render()}catch(e){cloud=null;updateStatus();notify(e.message)}}function disconnectCloud(){cloud=null;remoteVersion=null;updateStatus();render();notify('Mode local activé.')}let syncing=false;async function syncPull(manual=false){if(!cloud){if(manual)notify('Connectez d’abord Supabase.');return}if(syncing)return;syncing=true;try{let r=await api('/rest/v1/flow_documents?id=eq.main&select=revision,payload'),a=await r.json();cloud.ok=true;if(!a.length){remoteVersion=0;if(!dirty)dirty=true;await pushCore()}else{let remote=a[0];if(!validateDoc(remote.payload.doc))throw Error('Données cloud invalides');if(dirty&&(remoteVersion===null||remoteVersion!==remote.revision)){conflict=remote;modal('Conflit de synchronisation',`<div class="modalbody"><div class="alert">Deux versions différentes existent. Une copie de votre version locale sera conservée dans l’historique si vous choisissez le serveur.</div><p>Local : V${doc.version} · Serveur : V${remote.payload.doc.version}</p></div>`,`<button class="secondary" onclick="resolveConflict('remote')">Utiliser serveur</button><button class="primary" onclick="resolveConflict('local')">Publier ma version</button>`)}else if(dirty){remoteVersion=remote.revision;await pushCore()}else if(remoteVersion!==remote.revision){doc=clone(remote.payload.doc);history=Array.isArray(remote.payload.history)?remote.payload.history.filter(h=>validateDoc(h.doc)).slice(0,40):[];remoteVersion=remote.revision;recalc();await persist();render()}}if(manual)await refreshFiles()}catch(e){if(cloud)cloud.ok=false;if(manual)notify(e.message)}finally{syncing=false;updateStatus()}}async function pushCore(){const snapshot=JSON.stringify({doc,history});let payload=JSON.parse(snapshot);let rev=(remoteVersion||0)+1;let r=await api(remoteVersion===0?'/rest/v1/flow_documents':'/rest/v1/flow_documents?id=eq.main&revision=eq.'+remoteVersion,{method:remoteVersion===0?'POST':'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({id:'main',revision:rev,payload})});let a=await r.json();if(!a.length)throw Error('Conflit de version : synchronisation nécessaire.');remoteVersion=rev;dirty=JSON.stringify({doc,history})!==snapshot;cloud.ok=true;await persist()}async function syncPush(){if(!cloud||syncing)return;if(remoteVersion===null){await syncPull();return}syncing=true;try{await pushCore()}catch(e){if(cloud)cloud.ok=false;notify('Sauvegardé localement · synchronisation différée.')}finally{syncing=false;updateStatus()}}async function resolveConflict(which){if(!conflict)return;let r=conflict;conflict=null;remoteVersion=r.revision;if(which==='remote'){let local=clone(doc);doc=clone(r.payload.doc);history=[{doc:local,label:'Copie locale avant conflit',at:new Date().toISOString()},...(r.payload.history||[])].slice(0,40);dirty=true}else dirty=true;closeModal();await persist();render();await syncPush()}async function uploadCloud(f){let path='documents/'+f.id+'.pdf';await api('/storage/v1/object/flow-pdfs/'+path,{method:'POST',headers:{'Content-Type':'application/pdf','x-upsert':'false'},body:f.blob});await api('/rest/v1/flow_files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:f.id,name:f.name,size:f.size,path})});f.path=path;if(db)await req('files','readwrite',s=>s.put(f));notify('PDF synchronisé.')}async function refreshFiles(){if(!cloud)return;try{let r=await api('/rest/v1/flow_files?select=*'),a=await r.json();for(let x of a){let i=files.findIndex(f=>f.id===x.id);if(i<0)files.push({...x,remote:true});else files[i].path=x.path}if(page==='files')render()}catch(e){notify('Bibliothèque cloud indisponible.')}}window.addEventListener('online',()=>{updateStatus();syncPull()});window.addEventListener('offline',()=>{if(cloud)cloud.ok=false;updateStatus()});setInterval(async()=>{if(cloud&&navigator.onLine&&!conflict){await syncPull();if(cloud&&!cloud.ok&&cloud.refresh){try{let r=await fetch(cloud.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:cloud.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cloud.refresh}),signal:AbortSignal.timeout?.(10000)});if(r.ok){let x=await r.json();cloud.token=x.access_token;cloud.refresh=x.refresh_token;await syncPull()}}catch{}}}},30000);
+const FlowQRCode=(()=>{const modules={'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function req(id){if(cache[id])return cache[id].exports;const m=cache[id]={exports:{}};modules[id](m,m.exports,req);return m.exports}return req("./index")})();
+// COORDO Live — timestamps instead of decrementing intervals.
+const liveParams=new URLSearchParams(location.hash.slice(1));
+const isStage=liveParams.get('stage')==='1';
+const liveKey='coordo-flow-live-v3';
+const newId=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')};
+const readLive=()=>{try{const x=JSON.parse(localStorage.getItem(liveKey)||'null');return x&&Array.isArray(x.items)?x:null}catch{return null}};
+let live=isStage?null:readLive(),liveUndo=[],liveRemote=false,liveSend=Promise.resolve(),liveNet='',liveSlider=false,liveDrag=null,stageState=null,stageLast=0,stageBusy=false;
+const liveChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('coordo-flow-live-v3'):null;
+const liveNow=()=>Date.now();
+const currentLive=s=>s?.items[s.index];
+const remain=(s,t=liveNow())=>!s?0:s.running?(s.deadline-t)/1000:s.remaining;
+const elapsed=(s,t=liveNow())=>s?Math.max(0,s.elapsed+(s.running?(t-s.runSince)/1000:0)):0;
+const clockFormat=n=>{const v=n<0?Math.floor(Math.abs(n)):Math.ceil(Math.abs(n));return (n<0?'+':'')+String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')};
+const liveHour=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const makeLive=d=>({id:newId(),title:d.title,version:d.version,date:d.date,plannedEnd:d.rows.length?(d.rows.at(-1).a+d.rows.at(-1).d):d.start,items:d.rows.flatMap((r,i)=>[...(r.g?[{id:'gap'+i,n:'Intervalle avant '+r.n,p:'Pause prévue',seconds:r.g*60,gap:true}]:[]),{id:'r'+i,n:r.n,p:r.p,seconds:r.d*60}]),index:0,remaining:0,elapsed:0,running:false,deadline:0,runSince:0,started:null,finished:null,auto:false,message:'',messageUntil:0,flash:'',flashUntil:0,base:'#0b1220',scale:100,showNext:true,showClock:true,logs:[],results:[],rev:0,updated:Date.now()});
+function liveInit(){if(liveRemote)return notify('Fermez d’abord la diffusion distante.');if(!doc.rows.length)return notify('Ajoutez au moins une étape au déroulé.');if(live&&!confirm('Remplacer la session Live actuelle ?'))return;liveRemote=false;live=makeLive(doc);live.remaining=currentLive(live)?.seconds||0;liveUndo=[];liveSave('Session créée depuis V'+doc.version);renderLive(document.getElementById('content'))}
+function liveSave(label,refresh=true){if(!live)return;if(label)live.logs.push({at:liveNow(),text:label});live.rev++;live.updated=liveNow();try{localStorage.setItem(liveKey,JSON.stringify(live))}catch{}liveChannel?.postMessage(live);if(liveRemote)publishLive();if(refresh&&page==='live')renderLive(document.getElementById('content'))}
+function liveToggle(){if(!live||live.finished)return;let t=liveNow();if(live.running){live.remaining=remain(live,t);live.elapsed=elapsed(live,t);live.running=false;liveSave('Pause')}else{live.started??=t;live.running=true;live.runSince=t;live.deadline=t+live.remaining*1000;liveSave('Démarrage : '+currentLive(live).n)}}
+function liveReset(){if(!live||live.finished)return;liveAdjust(currentLive(live).seconds)}
+function liveAdjust(n){if(!live||live.finished||!Number.isFinite(n))return;let t=liveNow();live.remaining=Math.max(0,Math.min(86400,n));if(live.running)live.deadline=t+live.remaining*1000;liveSave('Temps restant ajusté à '+clockFormat(live.remaining))}
+const liveAuto=s=>currentLive(s)?.transition==='auto'||(currentLive(s)?.transition!=='manual'&&s.auto);
+const queuedSeconds=r=>Math.max(0,r?.resume?.remaining??r?.seconds??0);
+function liveLoadCurrent(t,running){let r=currentLive(live);live.elapsed=r?.resume?.elapsed||0;live.remaining=r?.resume?.remaining??r?.seconds??0;if(r)delete r.resume;live.running=!!(r&&running);if(live.running){live.runSince=t;live.deadline=t+live.remaining*1000}}
+function liveTransition(i,value){if(!live||live.finished||i<live.index||!['inherit','auto','manual'].includes(value))return;live.items[i].transition=value;liveUndo=[];liveSave('Transition '+value+' : '+live.items[i].n)}
+function liveInterrupt(){if(!live||live.finished||live.index>=live.items.length-1)return;let t=liveNow(),r=currentLive(live),running=live.running;if(!confirm('Reporter cette séquence après la suivante ? Le temps déjà écoulé sera conservé.'))return;r.resume={remaining:Math.max(0,remain(live,t)),elapsed:elapsed(live,t)};live.items.splice(live.index,1);live.items.splice(live.index+1,0,r);liveUndo=[];liveLoadCurrent(t,running);liveSave('Interruption et report : '+r.n)}
+function liveNext(skip=false,auto=false){if(!live||live.finished)return;let t=liveNow(),r=currentLive(live);live.results.push({id:r.id,n:r.n,planned:r.seconds,actual:Math.round(elapsed(live,t)),skipped:skip});let running=live.running;live.running=false;live.index++;liveLoadCurrent(t,running&&!skip);if(live.index>=live.items.length){live.finished=t;live.remaining=0}liveSave((skip?'Séquence passée : ':auto?'Transition automatique : ':'Séquence terminée : ')+r.n)}
+function liveReorder(from,to,swap=false){if(!live||live.finished||from<=live.index||to<=live.index||from>=live.items.length||to>=live.items.length||from===to)return;liveUndo.push(live.items.map(x=>({...x})));let a=live.items;if(swap)[a[from],a[to]]=[a[to],a[from]];else a.splice(to,0,a.splice(from,1)[0]);liveSave('Réorganisation des séquences')}
+function liveUndoOrder(){if(!liveUndo.length)return;let a=liveUndo.pop();if(a.length!==live.items.length||a.slice(0,live.index+1).some((x,i)=>x.id!==live.items[i].id)){liveUndo=[];return notify('Ordre non restaurable après une transition.')}live.items=a;liveSave('Réorganisation annulée')}
+function liveAdd(){let n=prompt('Nom de la nouvelle séquence');if(!n?.trim())return;let raw=prompt('Durée en minutes','5');if(raw===null||raw.trim()==='')return;let d=Number(raw);if(!Number.isFinite(d)||d<0||d>720)return notify('Durée invalide.');live.items.splice(live.index+1,0,{id:newId(),n:n.trim().slice(0,160),p:'Imprévu',seconds:Math.round(d*60)});liveUndo=[];liveSave('Ajout : '+n)}
+function liveFutureDuration(i){if(i<=live.index)return;let r=live.items[i],raw=prompt('Durée de cette séquence (minutes)',String(queuedSeconds(r)/60));if(raw===null||raw.trim()==='')return;let n=Number(raw);if(!Number.isFinite(n)||n<0||n>720)return notify('Durée invalide.');if(r.resume)r.resume.remaining=Math.round(n*60);else r.seconds=Math.round(n*60);liveUndo=[];liveSave('Durée ajustée : '+r.n)}
+function liveRemove(i){if(i<=live.index||!confirm('Annuler cette séquence future ?'))return;let r=live.items.splice(i,1)[0];if(r.resume)live.results.push({id:r.id,n:r.n,planned:r.seconds,actual:Math.round(r.resume.elapsed),skipped:true});liveUndo=[];liveSave('Annulation : '+r.n)}
+function liveMessage(msg){let m=String(msg).trim().slice(0,180);live.message=m;let d=Number(document.getElementById('live-msg-duration')?.value||0);live.messageUntil=m&&d?liveNow()+d*1000:0;liveSave(m?'Message diffusé':'Message effacé',false);paintLive()}
+function liveFlash(c){live.flash=c;live.flashUntil=liveNow()+1000*Math.max(liveRemote?3:1,Number(document.getElementById('live-flash-duration')?.value||3));liveSave('Effet lumineux',false);paintLive()}
+function liveClear(){live.message='';live.messageUntil=0;live.flash='';live.flashUntil=0;liveSave('Affichage réinitialisé',false);paintLive()}
+function liveSetting(k,v){live[k]=v;liveSave(null,false);paintLive()}
+function safePublicKey(k){if(typeof k!=='string')return false;if(k.startsWith('sb_publishable_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch{return false}}
+function liveUrl(remote=liveRemote){if(!live)return '';let u=new URL(location.href);u.hash=new URLSearchParams({stage:'1',room:live.id,...(remote&&cloud&&safePublicKey(cloud.key)?{url:cloud.url,key:cloud.key}:{})}).toString();return u.href}
+function openLiveStage(){window.open(liveUrl(),'_blank','noopener')}
+async function copyLiveUrl(){let u=liveUrl();try{await navigator.clipboard.writeText(u);notify('Lien copié.')}catch{let el=document.getElementById('live-link');el.focus();el.select();notify('Copiez le lien sélectionné.')}}
+function liveQR(){let el=document.getElementById('live-qr');if(!el)return;try{let q=new FlowQRCode(-1,1);q.addData(liveUrl());q.make();let n=q.getModuleCount(),paths='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))paths+=`M${x+4} ${y+4}h1v1h-1z`;el.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="QR code du lien de diffusion"><rect width="100%" height="100%" fill="white"/><path fill="black" d="${paths}"/></svg>`}catch(e){el.textContent='QR indisponible : utilisez le lien.'}}
+function publicLive(s){return {id:s.id,title:s.title,index:0,items:[{n:currentLive(s)?.n||'Fin du culte',seconds:currentLive(s)?.seconds||0},{n:s.items[s.index+1]?.n||'Fin du culte'}],remaining:s.remaining,running:s.running,deadline:s.deadline,finished:s.finished,message:s.message,messageUntil:s.messageUntil,flash:s.flash,flashUntil:s.flashUntil,base:s.base,scale:s.scale,showNext:s.showNext,showClock:s.showClock,updated:s.updated,rev:s.rev}}
+async function enableLiveRemote(){if(!cloud)return notify('Connectez Supabase dans Paramètres.');if(!safePublicKey(cloud.key))return notify('Utilisez une clé publique anon ou publishable, jamais une clé secrète.');if(location.protocol==='file:')return notify('Hébergez COORDO Flow pour obtenir un lien distant.');liveRemote=true;liveNet='Connexion…';await publishLive();if(!liveNet.startsWith('Diffusion distante active'))liveRemote=false;if(page==='live')renderLive(document.getElementById('content'))}
+function publishLive(){let snapshot=publicLive(live),id=live.id;liveSend=liveSend.catch(()=>{}).then(async()=>{try{await api('/rest/v1/rpc/flow_live_publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room_id:id,room_state:snapshot})});liveNet='Diffusion distante active'}catch(e){liveNet='Erreur cloud : '+e.message}let el=document.getElementById('live-net');if(el)el.textContent=liveNet});return liveSend}
+async function disableLiveRemote(){try{await liveSend;await api('/rest/v1/rpc/flow_live_close',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room_id:live.id})});liveRemote=false;liveNet='Diffusion distante fermée';renderLive(document.getElementById('content'))}catch(e){notify(e.message)}}
+window.addEventListener('online',()=>{if(liveRemote&&live)publishLive()});
+function liveReport(){if(!live)return;let data={titre:live.title,version:live.version,date:live.date,debut:live.started,fin:live.finished,resultats:live.results,journal:live.logs};let a=document.createElement('a');let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='COORDO-Bilan-Live.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function livePreview(s){let r=currentLive(s),n=remain(s),bg=s.flashUntil>liveNow()?s.flash:s.base;return {n,r,bg,msg:s.message&&(!s.messageUntil||s.messageUntil>liveNow())?s.message:'',color:n<0?'#f87171':n<=60?'#fbbf24':'#34d399',next:s.items[s.index+1]?.n||'Fin du culte',progress:Math.max(0,Math.min(100,n/Math.max(1,r?.seconds||1)*100))}}
+function paintLive(){if(!live||page!=='live')return;let v=livePreview(live),box=document.getElementById('live-preview');if(!box)return;box.style.background=v.bg;document.getElementById('live-clock').textContent=liveHour(liveNow());document.getElementById('live-digits').textContent=clockFormat(v.n);document.getElementById('live-digits').style.color=v.color;document.getElementById('live-progress').style.width=v.progress+'%';document.getElementById('live-msg-preview').textContent=v.msg;if(!liveSlider)document.getElementById('live-rem').textContent=clockFormat(v.n);let sl=document.getElementById('live-slider');if(!liveSlider&&document.activeElement!==sl)sl.value=Math.max(0,v.n);let rest=live.items.slice(live.index+1).reduce((a,r)=>a+queuedSeconds(r),0);document.getElementById('live-end').textContent=live.finished?liveHour(live.finished):liveHour(liveNow()+(Math.max(0,v.n)+rest)*1000)}
+function renderLive(c){document.getElementById('breadcrumb').textContent='COORDO Flow / Régie Live';if(!live){c.innerHTML=`<div class="hero"><div><div class="eyebrow">Live Edition · V0.3.1</div><h1>Régie Live</h1><p class="muted">Un seul déroulé, toutes vos séquences.</p></div></div><section class="panel livepanel"><h2>Préparer le direct</h2><p>${esc(doc.title)} · V${doc.version} · ${doc.rows.length} étapes</p><p class="muted">Une copie du déroulé sera utilisée. Le PDF original reste intact.</p><button class="primary" onclick="liveInit()">Créer la session Live</button></section>`;return}let r=currentLive(live),v=livePreview(live),max=Math.max(600,r?.seconds*2||0,Math.ceil(v.n/60)*60);c.innerHTML=`<div class="hero"><div><div class="eyebrow">COORDO / Live Edition</div><h1>Régie Live</h1><div class="muted">${esc(live.title)} · source V${live.version} · ${live.finished?'Session terminée':live.running?'En direct':'En attente'}</div></div><button class="secondary" onclick="liveInit()">Nouvelle session</button></div><div class="livegrid"><div><section class="panel livepanel"><div id="live-preview" class="liveclock"><div class="dim" id="live-clock"></div><div class="dim">${live.finished?'SESSION TERMINÉE':'SÉQUENCE '+(live.index+1)+' / '+live.items.length}</div><h2>${esc(r?.n||'Fin du culte')}</h2><div class="digits" id="live-digits">${clockFormat(v.n)}</div><div class="liveprogress"><i id="live-progress"></i></div><div id="live-msg-preview" style="font-weight:800;font-size:20px"></div><div class="dim">À suivre : ${esc(v.next)}</div></div><div class="liveactions"><button class="primary" ${live.finished?'disabled':''} onclick="liveToggle()">${live.running?'Ⅱ Pause':'▶ Démarrer'}</button><button class="secondary" ${live.finished?'disabled':''} onclick="liveNext()">Suivant ›</button><button class="secondary" ${live.finished?'disabled':''} onclick="liveNext(true)">Passer</button></div><label class="livelabel" for="live-slider">Ajuster le temps restant · <span id="live-rem"></span></label><input id="live-slider" class="livefield" type="range" min="0" max="${max}" step="1" value="${Math.max(0,v.n)}" ${live.finished?'disabled':''} onpointerdown="liveSlider=true" oninput="document.getElementById('live-rem').textContent=clockFormat(+this.value)" onchange="liveSlider=false;liveAdjust(+this.value)" onpointerup="liveSlider=false"><div class="livehint">0:00 — ${clockFormat(max)} · synchronisation au relâchement</div><div class="liveactions">${[-60,-15,15,60,180,300].map(n=>`<button class="secondary small" ${live.finished?'disabled':''} onclick="liveAdjust(remain(live)+${n})">${n>0?'+':'−'}${Math.abs(n)<60?Math.abs(n)+' s':Math.abs(n)/60+' min'}</button>`).join('')}</div><button class="secondary small" ${live.finished?'disabled':''} onclick="liveReset()">↻ Réinitialiser la durée restante</button><label style="display:block;margin-top:12px"><input type="checkbox" ${live.auto?'checked':''} onchange="liveSetting('auto',this.checked)"> Transition automatique par défaut</label><p class="livehint">Chaque séquence peut remplacer ce réglage (mode hybride).</p><button class="secondary" ${live.finished||live.index>=live.items.length-1?'disabled':''} onclick="liveInterrupt()">⏸ Interrompre et reporter</button><p class="muted">Fin estimée : <strong id="live-end"></strong> · Fin du déroulé : ${time(live.plannedEnd)}</p></section><section class="panel livepanel" style="margin-top:16px"><h2>Communication</h2><input id="live-message" class="liveinput" maxlength="180" placeholder="Message à afficher" onkeydown="if(event.key==='Enter')liveMessage(this.value)"><label class="livelabel">Durée du message <select id="live-msg-duration"><option value="0">Jusqu’à effacement</option><option value="5">5 s</option><option value="15">15 s</option><option value="30">30 s</option></select></label><div class="liveactions"><button class="primary" onclick="liveMessage(document.getElementById('live-message').value)">Diffuser</button><button class="secondary" onclick="liveClear()">Effacer</button></div><div class="livebuttons">${['Il reste 1 minute','Merci !','Transition','Préparez-vous'].map(m=>`<button class="secondary small" onclick="liveMessage(this.textContent)">${m}</button>`).join('')}</div><label class="livelabel">Impulsion lumineuse <select id="live-flash-duration"><option>1</option><option selected>3</option><option>5</option></select> s</label><div class="livecolors">${['#991b1b','#166534','#1d4ed8','#a16207','#7e22ce','#475569'].map((col,i)=>`<button style="background:${col}" aria-label="${['Rouge','Vert','Bleu','Or','Violet','Gris'][i]}" onclick="liveFlash('${col}')"></button>`).join('')}</div><p class="livehint">Transition douce, sans clignotement rapide. À distance, durée minimale de 3 s.</p></section><section class="panel livepanel" style="margin-top:16px"><h2>Diffusion</h2><p class="livehint" id="live-net">${esc(liveNet||'Local : deux onglets du même navigateur et de la même origine.')}</p><div class="liveactions"><button class="primary" onclick="openLiveStage()">Ouvrir écran ↗</button><button class="secondary" onclick="copyLiveUrl()">Copier le lien</button></div><input id="live-link" class="livelink" readonly value="${esc(liveUrl())}"><div class="liveqr" id="live-qr"></div><div class="liveactions"><button class="secondary" onclick="${liveRemote?'disableLiveRemote()':'enableLiveRemote()'}">${liveRemote?'Fermer le lien distant':'Activer diffusion distante'}</button></div><p class="livehint">QR et lien : lecture seule. Supabase et hébergement nécessaires entre appareils. Ne partagez le lien distant qu’avec les personnes concernées.</p><label class="livelabel">Fond <input type="color" value="${esc(live.base)}" onchange="liveSetting('base',this.value)"></label><label class="livelabel">Taille du chrono <input type="range" min="60" max="115" value="${live.scale}" onchange="liveSetting('scale',+this.value)"></label><label><input type="checkbox" ${live.showNext?'checked':''} onchange="liveSetting('showNext',this.checked)"> Séquence suivante</label> <label><input type="checkbox" ${live.showClock?'checked':''} onchange="liveSetting('showClock',this.checked)"> Heure actuelle</label></section></div><div><section class="panel livepanel"><h2>Séquences dynamiques</h2><p class="livehint">Glissez la poignée ⠿, ou utilisez ↑ ↓. Les étapes passées et en cours sont verrouillées.</p><div class="liveactions"><button class="secondary small" ${live.finished?'disabled':''} onclick="liveAdd()">＋ Imprévu</button><button class="secondary small" onclick="liveUndoOrder()">↶ Annuler déplacement</button></div><div id="live-list">${live.items.map((it,i)=>`<div class="liveitem ${i===live.index&&!live.finished?'current':i<live.index?'done':''}" data-live-index="${i}"><span class="livehandle" ${i>live.index?'onpointerdown="dragLiveStart(event,'+i+')"':''}>${i<live.index?'✓':i===live.index?'▶':'⠿'}</span><div class="details"><strong>${esc(it.n)}</strong><div class="livehint">${esc(it.p)} · ${clockFormat(it.seconds)} ${i===live.index?'· En cours':''}${it.resume?' · À reprendre ('+clockFormat(it.resume.remaining)+')':''}</div>${i>=live.index&&!live.finished?`<label class="livehint">Transition <select aria-label="Transition de la séquence" onchange="liveTransition(${i},this.value)"><option value="inherit" ${!it.transition||it.transition==='inherit'?'selected':''}>Par défaut</option><option value="manual" ${it.transition==='manual'?'selected':''}>Manuelle</option><option value="auto" ${it.transition==='auto'?'selected':''}>Automatique</option></select></label>`:''}</div>${i>live.index?`<button class="secondary small" aria-label="Monter" ${i===live.index+1?'disabled':''} onclick="liveReorder(${i},${i-1},true)">↑</button><button class="secondary small" aria-label="Descendre" ${i===live.items.length-1?'disabled':''} onclick="liveReorder(${i},${i+1},true)">↓</button><button class="secondary small" aria-label="Modifier durée" onclick="liveFutureDuration(${i})">⏱</button><button class="secondary small" aria-label="Annuler cette étape" onclick="liveRemove(${i})">×</button>`:''}</div>`).join('')}</div></section><section class="panel livepanel" style="margin-top:16px"><h2>Bilan chronométrique</h2>${live.results.map(x=>`<div class="liveitem"><div class="details">${esc(x.n)}<div class="livehint">Prévu ${clockFormat(x.planned)} · Réel ${clockFormat(x.actual)}${x.skipped?' · Passé':''}</div></div></div>`).join('')||'<p class="muted">Aucune séquence terminée.</p>'}<div class="liveactions"><button class="secondary" onclick="liveReport()">Exporter le bilan JSON</button></div><h3>Journal</h3><div class="live-log">${live.logs.slice(-20).reverse().map(x=>`<div><span class="livehint">${liveHour(x.at)}</span> ${esc(x.text)}</div>`).join('')}</div></section></div></div>`;liveQR();paintLive()}
+function dragLiveStart(e,i){if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();liveDrag={from:i,to:i,pointer:e.pointerId};e.currentTarget.setPointerCapture(e.pointerId)}
+window.addEventListener('pointermove',e=>{if(!liveDrag||e.pointerId!==liveDrag.pointer)return;let y=e.clientY;let item=document.elementFromPoint(e.clientX,y)?.closest('[data-live-index]');document.querySelectorAll('.liveitem.drop').forEach(x=>x.classList.remove('drop'));if(item&&+item.dataset.liveIndex>live.index){liveDrag.to=+item.dataset.liveIndex;item.classList.add('drop')}else liveDrag.to=liveDrag.from;if(y>innerHeight-65)scrollBy(0,15);if(y<65)scrollBy(0,-15)});
+window.addEventListener('pointerup',e=>{if(!liveDrag||e.pointerId!==liveDrag.pointer)return;let d=liveDrag;liveDrag=null;document.querySelectorAll('.liveitem.drop').forEach(x=>x.classList.remove('drop'));liveReorder(d.from,d.to)});window.addEventListener('pointercancel',()=>{liveDrag=null;document.querySelectorAll('.liveitem.drop').forEach(x=>x.classList.remove('drop'))});
+function stageAccept(s){if(s?.id!==liveParams.get('room'))return;if(stageState&&s.rev<stageState.rev)return;stageState=s;stageLast=liveNow();paintStage()}
+function startStage(){document.body.classList.add('stagebody');document.body.insertAdjacentHTML('beforeend',`<section class="stageview" id="stage-view"><div class="stagehead"><strong>COORDO / LIVE</strong><span id="stage-status">Connexion…</span><span id="stage-clock"></span><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})">Plein écran</button></div><div class="stagecenter"><div class="stageactivity" id="stage-activity">En attente de la régie</div><div class="digits" id="stage-digits">--:--</div><div class="liveprogress"><i id="stage-progress"></i></div><div class="stagemsg" id="stage-message"></div></div><div class="stagefoot" id="stage-next"></div></section>`);document.title='COORDO Live — Diffusion';let local=readLive();if(local&&!liveParams.has('url'))stageAccept(local);if(liveParams.has('url'))pollStage();paintStage()}
+async function pollStage(){if(stageBusy)return;let url=liveParams.get('url'),key=liveParams.get('key'),room=liveParams.get('room');if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key||!/^[a-f0-9]{32}$/.test(room))return;stageBusy=true;try{let r=await fetch(url+'/rest/v1/rpc/flow_live_read',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({room_id:room}),cache:'no-store',signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error();let s=await r.json();if(s){stageLast=liveNow();stageAccept(s)}else{stageState=null;document.getElementById('stage-status').textContent='Session fermée ou indisponible';document.getElementById('stage-digits').textContent='--:--';document.getElementById('stage-activity').textContent='En attente';document.getElementById('stage-message').textContent='';document.getElementById('stage-next').textContent=''}}catch{}finally{stageBusy=false}}
+function paintStage(){if(!stageState||!document.getElementById('stage-view'))return;let s=stageState,v=livePreview(s);document.getElementById('stage-view').style.background=v.bg;let digits=document.getElementById('stage-digits');digits.textContent=clockFormat(v.n);digits.style.color=v.color;digits.style.fontSize=`min(${25*(s.scale||100)/100}vw,${42*(s.scale||100)/100}vh)`;document.getElementById('stage-activity').textContent=s.finished?'Fin du culte':v.r?.n||'En attente';document.getElementById('stage-progress').style.width=v.progress+'%';document.getElementById('stage-message').textContent=v.msg;document.getElementById('stage-next').textContent=s.showNext&&!s.finished?'À suivre : '+v.next:'';document.getElementById('stage-clock').textContent=s.showClock?liveHour(liveNow()):'';document.getElementById('stage-status').textContent=liveParams.has('url')&&liveNow()-stageLast>12000?'Connexion perdue · état local':s.finished?'Terminé':v.n<0?'Dépassement':v.n<=60?'Fin imminente':s.running?'En direct':'En attente'}
+if(isStage){if(liveChannel&&!liveParams.has('url'))liveChannel.onmessage=e=>stageAccept(e.data);window.addEventListener('storage',e=>{if(!liveParams.has('url')&&e.key===liveKey){let s=readLive();if(s)stageAccept(s)}});setInterval(()=>{paintStage();if(liveParams.has('url'))pollStage()},1500)}
+setInterval(()=>{if(isStage){paintStage();return}if(live?.running&&liveAuto(live)&&remain(live)<=0&&!live.finished&&!liveDrag&&!liveSlider)liveNext(false,true);paintLive()},200);
+
+(async()=>{try{db=await openDB();let saved=await req('state','readonly',s=>s.get('current'));if(saved&&validateDoc(saved.doc)){doc=saved.doc;history=saved.history||[];dirty=!!saved.dirty;remoteVersion=saved.remoteVersion??null}files=await req('files','readonly',s=>s.getAll())||[]}catch{try{let saved=JSON.parse(localStorage.getItem('flow-state')||'null');if(saved&&validateDoc(saved.doc)){doc=saved.doc;history=saved.history||[];dirty=!!saved.dirty;remoteVersion=saved.remoteVersion??null}}catch{}}recalc();if(isStage)startStage();else render();if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});})();
+</script></body></html>

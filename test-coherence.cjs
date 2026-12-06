@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];new vm.Script(js);
+const sandbox={URLSearchParams,location:{hash:""},crypto:require('node:crypto').webcrypto,localStorage:{getItem:()=>null},document:{addEventListener:()=>{},querySelectorAll:()=>[],createElement:()=>({getContext:()=>({})}),getElementById:()=>({})},window:{addEventListener:()=>{}},setInterval:()=>{},Blob,console,confirm:()=>true};vm.createContext(sandbox);vm.runInContext(js.slice(0,js.lastIndexOf('(async()=>{try{db=await openDB()')),sandbox);
+vm.runInContext(`persist=()=>{};render=()=>{};notify=()=>{};closeModal=()=>{};`,sandbox);
+function test(code){return vm.runInContext(code,sandbox)}
+assert.equal(test('checkSchedule(doc).fixes.length'),1);assert.equal(test('checkSchedule(doc).gaps.length'),3);
+test("doc=clone(initial);doc.rows.find(r=>r.n==='Annonces').d=6;recalc();");assert.equal(test('end()'),1075);test("deleteRow(doc.rows.findIndex(r=>r.n.includes('pilotes')))");assert.equal(test('end()'),1072);assert.equal(test("doc.rows.find(r=>r.n==='Appel au salut').a"),1032);assert.equal(test('checkSchedule(doc).fixes.length'),1);test("exportNow=()=>{};fixAndExport('download')");assert.equal(test('checkSchedule(doc).fixes.length'),0);assert.equal(test("duration(doc.rows.find(r=>r.n.includes('Rangement')))"),'17 min');assert.equal(test('end()'),1072);assert.equal(test('checkSchedule(doc).gaps.length'),3);
+test('doc.rows[2].a-=1');assert.equal(test('checkSchedule(doc).fixes.length'),1);test("fixAndExport('download')");assert.equal(test('checkSchedule(doc).fixes.length'),0);
+test('doc.version=0');assert.equal(test('checkSchedule(doc).errors.length'),1);test('doc.version=3;doc=clone(initial);recalc();deleteRow(1)');assert.equal(test('doc.rows[1].g'),10);assert.equal(test('end()'),1085);
+console.log('OK: suppression, durée erronée, recalcul, intervalles, version.');
