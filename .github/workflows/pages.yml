@@ -21,7 +21,7 @@ jobs:
       - run: node test-coherence.cjs && node test-live.cjs
       - run: |
           mkdir public
-          cp index.html manifest.json sw.js public/
+          cp index.html manifest.json sw.js public-config.js public/
           cp -r assets public/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

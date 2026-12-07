@@ -8,3 +8,9 @@ t('live.auto=false;liveTransition(0,"auto")');assert.equal(t('liveAuto(live)'),t
 t('liveTransition(0,"inherit")');assert.equal(t('liveAuto(live)'),false);
 t('live.remaining=90;live.elapsed=35;liveToggle();live.runSince=liveNow()-5000;live.deadline=liveNow()+90000');let original=t('currentLive(live).id'),next=t('live.items[1].id');t('liveInterrupt()');assert.equal(t('currentLive(live).id'),next);assert.equal(t('live.items[1].id'),original);assert.ok(t('live.items[1].resume.elapsed')>=40);assert.ok(t('queuedSeconds(live.items[1])')>89);assert.equal(t('live.results.length'),0);t('liveNext()');assert.equal(t('currentLive(live).id'),original);assert.ok(t('live.elapsed')>=40);assert.ok(t('remain(live)')>89);assert.ok(t('live.running'));t('liveToggle();liveNext()');assert.equal(t('live.results.filter(x=>x.id==="'+original+'").length'),1);assert.ok(t('live.results.find(x=>x.id==="'+original+'").actual')>=40);
 console.log('OK: mode hybride, report, reprise du temps restant, cumul du temps réel sans double comptage.');
+assert.equal(t('clockFormat(3840)'), '01:04:00');
+assert.equal(t('clockFormat(65)'), '01:05');
+assert.equal(t('parseTeamSetup("URL : https://example.supabase.co\\nClé publique : sb_publishable_example\\nEmail : membre@example.org").email'),'membre@example.org');
+assert.throws(()=>t('parseTeamSetup("URL : https://example.supabase.co\\nClé publique : sb_secret_example")'));
+assert.equal(t('parseTeamSetup(JSON.stringify({url:"https://example.supabase.co",key:"sb_publishable_example",password:"ignored"})).password'),undefined);
+console.log('OK: V0.4 format du timer et import de configuration publique.');
