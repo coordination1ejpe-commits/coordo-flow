@@ -20,5 +20,5 @@ jobs:
           fi
           curl --fail --silent --show-error --max-time 20 \
             -H "apikey: $SUPABASE_ANON_KEY" \
-            "$SUPABASE_URL/rest/v1/" > /dev/null
+            "$SUPABASE_URL/auth/v1/health" > /dev/null
           echo 'API accessible (ne garantit pas l’absence de mise en veille).'
