@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node test-coherence.cjs && node test-live.cjs
+      - run: node test-coherence.cjs && node test-live.cjs && node test-v042.cjs && node test-shared-v042.cjs
       - run: |
           mkdir public
           cp index.html manifest.json sw.js public-config.js public/
